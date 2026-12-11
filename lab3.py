@@ -43,5 +43,20 @@ def task_4():
         print(x, end=" ")
     print()
 
+
+# Задание 5. Собственный генератор
+def fibonacci(n):
+    a, b = 0, 1
+
+    for _ in range(n):
+        yield a
+        a, b = b, a + b
+
+
+def task_5():
+    for num in fibonacci(5):
+        print(num, end=" ")
+    print()
+
 if __name__ == "__main__":
-    task_4()
+    task_5()
