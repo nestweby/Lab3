@@ -42,7 +42,13 @@ class Countdown:
 
 
 def task_4():
-    for x in Countdown(5):
+    n = int(input("Введите число n: "))
+
+    if n <= 0:
+        print("Число должно быть положительным.")
+        return
+
+    for x in Countdown(n):
         print(x, end=" ")
     print()
 
@@ -57,7 +63,13 @@ def fibonacci(n):
 
 
 def task_5():
-    for num in fibonacci(5):
+    n = int(input("Введите количество чисел n: "))
+
+    if n <= 0:
+        print("Число должно быть положительным.")
+        return
+
+    for num in fibonacci(n):
         print(num, end=" ")
     print()
 
