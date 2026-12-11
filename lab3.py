@@ -1,5 +1,7 @@
 """Лабораторная работа №3."""
+
 from decimal import Decimal
+from fractions import Fraction
 
 
 # Задание 1. List comprehension — преобразование
@@ -78,5 +80,19 @@ def task_6():
     print(f"Итоговая сумма вклада: {s:.2f} руб.")
     print(f"Общая прибыль: {profit:.2f} руб.")
 
+
+# Задание 7. Fraction — рациональные дроби
+def task_7():
+    a = Fraction(3, 4)
+    b = Fraction(5, 6)
+
+    print("Первая дробь:", a)
+    print("Вторая дробь:", b)
+
+    print("Сложение:", a + b)
+    print("Вычитание:", a - b)
+    print("Умножение:", a * b)
+    print("Деление:", a / b)
+
 if __name__ == "__main__":
-    task_6()
+    task_7()
