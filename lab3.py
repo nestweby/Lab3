@@ -2,7 +2,7 @@
 
 from decimal import Decimal
 from fractions import Fraction
-from datetime import datetime
+from datetime import datetime, date
 
 
 # Задание 1. List comprehension — преобразование
@@ -110,11 +110,53 @@ def task_7():
 
 # Задание 8. DateTime — текущая дата и время
 def task_8():
-    now = datetime.now()
+    now = datetime.now().replace(microsecond=0)
 
     print("Текущая дата и время:", now)
     print("Текущая дата:", now.date())
     print("Текущее время:", now.time())
 
+
+# Задание 9. DateTime — разница дат
+def task_9():
+    try:
+        birthday = datetime.strptime(
+            input("Введите дату рождения (ДД.ММ.ГГГГ): "),
+            "%d.%m.%Y"
+        ).date()
+    except ValueError:
+        print("Ошибка: некорректная дата.")
+        return
+
+    today = date.today()
+
+    if birthday > today:
+        print("Дата рождения не может быть в будущем.")
+        return
+
+    days_lived = (today - birthday).days
+
+    year = today.year
+
+    while True:
+        try:
+            next_birthday = birthday.replace(year=year)
+        except ValueError:
+            next_birthday = date(year, 2, 28)
+
+        if next_birthday >= today:
+            break
+
+        year += 1
+
+    days_left = (next_birthday - today).days
+
+    print("Дата рождения:", birthday.strftime("%d.%m.%Y"))
+    print("Сегодняшняя дата:", today.strftime("%d.%m.%Y"))
+    print("Дней с момента рождения:", days_lived)
+    print("Следующий день рождения:",
+          next_birthday.strftime("%d.%m.%Y"))
+    print("Дней до дня рождения:", days_left)
+
 if __name__ == "__main__":
-    task_8()
+    task_9()
