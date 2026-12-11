@@ -2,6 +2,7 @@
 
 from decimal import Decimal
 from fractions import Fraction
+from datetime import datetime
 
 
 # Задание 1. List comprehension — преобразование
@@ -106,5 +107,14 @@ def task_7():
     print("Умножение:", a * b)
     print("Деление:", a / b)
 
+
+# Задание 8. DateTime — текущая дата и время
+def task_8():
+    now = datetime.now()
+
+    print("Текущая дата и время:", now)
+    print("Текущая дата:", now.date())
+    print("Текущее время:", now.time())
+
 if __name__ == "__main__":
-    task_7()
+    task_8()
