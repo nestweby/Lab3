@@ -20,5 +20,28 @@ def task_3():
     print("Исходный список:", words)
     print("Новый список:", result)
 
+
+# Задание 4. Собственный итератор
+class Countdown:
+    def __init__(self, n):
+        self.n = n
+
+    def __iter__(self):
+        return self
+
+    def __next__(self):
+        if self.n <= 0:
+            raise StopIteration
+
+        number = self.n
+        self.n -= 1
+        return number
+
+
+def task_4():
+    for x in Countdown(5):
+        print(x, end=" ")
+    print()
+
 if __name__ == "__main__":
-    task_3()
+    task_4()
