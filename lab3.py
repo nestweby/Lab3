@@ -158,5 +158,27 @@ def task_9():
           next_birthday.strftime("%d.%m.%Y"))
     print("Дней до дня рождения:", days_left)
 
+
+# Задание 10. DateTime — форматирование строк
+def format_datetime(dt):
+    months = [
+        "января", "февраля", "марта",
+        "апреля", "мая", "июня",
+        "июля", "августа", "сентября",
+        "октября", "ноября", "декабря"
+    ]
+
+    month = months[dt.month - 1]
+
+    return (
+        f"Сегодня {dt.day} {month} {dt.year} года, "
+        f"время: {dt.hour:02d}:{dt.minute:02d}"
+    )
+
+
+def task_10():
+    now = datetime.now()
+    print(format_datetime(now))
+
 if __name__ == "__main__":
-    task_9()
+    task_10()
