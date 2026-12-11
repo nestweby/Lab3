@@ -180,5 +180,54 @@ def task_10():
     now = datetime.now()
     print(format_datetime(now))
 
+# Главное меню программы
+def main():
+    tasks = {
+        1: ("List comprehension — преобразование", task_1),
+        2: ("List comprehension — фильтрация", task_2),
+        3: ("List comprehension — строки", task_3),
+        4: ("Итератор Countdown", task_4),
+        5: ("Генератор Фибоначчи", task_5),
+        6: ("Финансовый калькулятор Decimal", task_6),
+        7: ("Рациональные дроби Fraction", task_7),
+        8: ("Текущая дата и время", task_8),
+        9: ("Разница дат", task_9),
+        10: ("Форматирование даты и времени", task_10)
+    }
+
+    while True:
+        print("\nЛАБОРАТОРНАЯ РАБОТА №3\n")
+
+        for number, (name, func) in tasks.items():
+            print(f"{number}. {name}")
+
+        print("0. Выход")
+
+        try:
+            choice = int(input("\nВыберите задание: "))
+        except ValueError:
+            print("Ошибка: введите целое число.")
+            continue
+
+        if choice == 0:
+            print("Программа завершена.")
+            break
+
+        if choice not in tasks:
+            print("Такого задания не существует.")
+            continue
+
+        name, func = tasks[choice]
+
+        print(f"\nЗадание {choice}: {name}")
+
+        try:
+            func()
+        except (ValueError, ArithmeticError):
+            print("Ошибка: некорректные данные.")
+
+        print()
+
+
 if __name__ == "__main__":
-    task_10()
+    main()
