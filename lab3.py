@@ -13,5 +13,12 @@ def task_2():
     print("Чётные числа:", numbers)
 
 
+# Задание 3. List comprehension — работа со строками
+def task_3():
+    words = ["python", "Java", "c++", "Rust", "go"]
+    result = [word.upper() for word in words if len(word) > 3]
+    print("Исходный список:", words)
+    print("Новый список:", result)
+
 if __name__ == "__main__":
-    task_2()
+    task_3()
